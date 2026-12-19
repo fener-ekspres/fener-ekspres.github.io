@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Veritabanı · Fener Ekspres</title>
+<meta name="theme-color" content="#0A1230">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;1,900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--lacivert:#0A1230;--altin:#C9A300;--cizgi:#E1E5EE;--soluk:#5F6880;--yuzey:#fff;--zemin:#F3F5FA;--metin:#101728}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--metin);font:15px/1.5 'Inter',system-ui,sans-serif}
+a{color:#1F3E91;text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--lacivert);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.wm{font:italic 900 22px/1 'Archivo',sans-serif;letter-spacing:-.03em}.wm span{color:#FFD60A}
+header .geri{color:#FFD60A;font-weight:600;font-size:13.5px}
+.sayac{margin-left:auto;color:#B7C0DA;font-size:13px}
+.arac{background:var(--yuzey);border-bottom:1px solid var(--cizgi);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;position:sticky;top:46px;z-index:4}
+.chip{height:32px;padding:0 13px;border-radius:16px;border:1px solid var(--cizgi);background:#fff;font:600 13px 'Inter',sans-serif;cursor:pointer;color:#3A4358}
+.chip[aria-pressed=true]{background:var(--lacivert);border-color:var(--lacivert);color:#FFD60A}
+.arac input[type=search],.arac select{height:34px;border:1px solid var(--cizgi);border-radius:8px;padding:0 10px;font:14px 'Inter',sans-serif;background:#fff;color:var(--metin)}
+.arac input[type=search]{flex:1 1 200px;min-width:160px}
+.arac label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soluk)}
+main{max-width:860px;margin:0 auto;padding:14px 12px 60px;display:flex;flex-direction:column;gap:10px}
+.gun{margin:14px 2px 2px;font:700 12.5px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soluk)}
+.kart{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.kart.disi{opacity:.6}
+.ust{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;color:var(--soluk)}
+.rozet{display:inline-block;padding:1px 8px;border-radius:10px;font:700 11px 'Inter',sans-serif;letter-spacing:.03em}
+.r-haber{background:#E7EDFB;color:#1F3E91}.r-x{background:#0A1230;color:#fff}.r-yt{background:#FDE7E5;color:#C2362B}.r-disi{background:#EEE;color:#666}
+.ust b{color:var(--metin);font-weight:600}
+.baslik{font-weight:700;font-size:15.5px;line-height:1.35}
+.metin{white-space:pre-wrap;word-break:break-word;font-size:14.5px}
+.metin.kisa{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.dahaf{align-self:flex-start;border:0;background:none;color:#1F3E91;font:600 13px 'Inter',sans-serif;padding:0;cursor:pointer}
+.olcu{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#3A4358}
+.olcu span{white-space:nowrap}.olcu i{font-style:normal;color:var(--soluk);margin-left:3px}
+.medya{display:flex;gap:6px;flex-wrap:wrap}
+.medya img{height:110px;max-width:100%;border-radius:8px;object-fit:cover;background:#E7EAF2}
+.bos{padding:40px;text-align:center;color:var(--soluk)}
+#daha{align-self:center;height:40px;padding:0 22px;border-radius:10px;border:1px solid var(--cizgi);background:#fff;font:600 14px 'Inter',sans-serif;cursor:pointer;margin-top:8px}
+/* giriş */
+#giris[hidden]{display:none}
+#giris{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#0A1230;z-index:50}
+.gkart{width:100%;max-width:380px;background:#fff;border-radius:16px;padding:28px 24px 24px;display:flex;flex-direction:column;gap:14px}
+.gkart .wm{color:var(--lacivert)}.gkart .wm span{color:var(--altin)}
+.gkart p{margin:0;color:var(--soluk);font-size:14.5px}
+.gkart label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13.5px;color:#3A4358}
+.gkart input[type=text],.gkart input[type=password]{height:44px;border:1px solid #D5DAE4;border-radius:10px;padding:0 12px;font:16px 'Inter',sans-serif}
+.gkart .hatirla{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+.gkart button{height:46px;border:0;border-radius:10px;background:var(--lacivert);color:#FFD60A;font:700 16px 'Inter',sans-serif;cursor:pointer}
+.gkart .hata{color:#C2362B;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<div id="giris" hidden>
+  <form class="gkart" id="gform" autocomplete="on">
+    <div class="wm">FENER <span>EKSPRES</span></div>
+    <p>Veritabanı · haber + X</p>
+    <label>Kullanıcı adı<input type="text" id="kullanici" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Parola<input type="password" id="parola" name="password" autocomplete="current-password" required></label>
+    <label class="hatirla"><input type="checkbox" id="hatirla"> Bu cihazda hatırla</label>
+    <button type="submit" id="gbtn">Giriş</button>
+    <div class="hata" id="hata" role="alert"></div>
+  </form>
+</div>
+<div id="uygulama" hidden>
+  <header><div class="wm">FENER <span>EKSPRES</span></div><a class="geri" href="../">← Haber Masası</a><span class="sayac" id="sayac"></span></header>
+  <div class="arac">
+    <button class="chip" data-tur="" aria-pressed="true">Hepsi</button>
+    <button class="chip" data-tur="haber" aria-pressed="false">Haber</button>
+    <button class="chip" data-tur="x" aria-pressed="false">X (tweet)</button>
+    <select id="gun" aria-label="Gün"></select>
+    <label><input type="checkbox" id="fb"> Yalnız Fenerbahçe</label>
+    <select id="sira" aria-label="Sıralama"><option value="yeni">Yeniden eskiye</option><option value="gor">Görüntülenme</option><option value="beg">Beğeni</option></select>
+    <input type="search" id="ara" placeholder="Ara (metin, hesap, kaynak)…">
+  </div>
+  <main id="liste"></main>
+</div>
+<script>
+const TUZ = "dyawYQPfxA1kVIQ2xgfkrg==";
+const b64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const b64e = (u8) => btoa(String.fromCharCode(...new Uint8Array(u8)));
+async function anahtarBit(k, p) {
+  const temel = await crypto.subtle.importKey('raw', new TextEncoder().encode(`${k}:${p}`), 'PBKDF2', false, ['deriveBits']);
+  return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(TUZ), iterations: 600000 }, temel, 256);
+}
+async function coz(bits) {
+  const key = await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
+  const buf = new Uint8Array(await (await fetch('veri.bin', { cache: 'no-cache' })).arrayBuffer());
+  const acik = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
+  return JSON.parse(await new Response(new Blob([acik]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+}
+const bellek = { al: () => { try { return localStorage.getItem('masaAnahtar'); } catch { return null; } }, sil: () => { try { localStorage.removeItem('masaAnahtar'); } catch {} },
+  yaz: (v) => { try { localStorage.setItem('masaAnahtar', v); } catch {} } };
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const sayi = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' Mn' : n >= 1e4 ? Math.round(n / 1e3) + ' B' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.', ',') + ' B' : String(n);
+const saat = (iso) => new Date(iso).toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' });
+const gunAd = (g) => new Date(g + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' });
+let TUM = [], durum = { tur: '', gun: '', fb: false, sira: 'yeni', ara: '', adet: 100 };
+
+function suz() {
+  const q = durum.ara.trim().toLocaleLowerCase('tr');
+  let l = TUM.filter(o => (!durum.tur || o.t === durum.tur) && (!durum.gun || o.gun === durum.gun) && (!durum.fb || o.f) &&
+    (!q || (o.k + ' ' + o.y + ' ' + o.b + ' ' + o.m).toLocaleLowerCase('tr').includes(q)));
+  if (durum.sira === 'gor') l = l.slice().sort((a, b) => b.a[3] - a.a[3]); else if (durum.sira === 'beg') l = l.slice().sort((a, b) => b.a[2] - a.a[2]);
+  return l;
+}
+function kart(o) {
+  const x = o.t === 'x', uzun = o.m && (o.m.length > 320 || o.m.split('\n').length > 6);
+  const rozet = x ? '<span class="rozet r-x">X</span>' : o.t === 'youtube' ? '<span class="rozet r-yt">YouTube</span>' : '<span class="rozet r-haber">HABER</span>';
+  const ust = `<div class="ust">${rozet}<b>${esc(x ? o.k : o.k)}</b>${x && o.y ? `<span>${esc(o.y)}</span>` : ''}<span>${saat(o.d)}</span>${o.f ? '' : '<span class="rozet r-disi">kapsam dışı</span>'}<a href="${esc(o.u)}" target="_blank" rel="noopener">aç ↗</a></div>`;
+  const baslik = !x && o.b ? `<div class="baslik">${esc(o.b)}</div>` : '';
+  const govde = o.m && (x || o.m !== o.b) ? `<div class="metin ${uzun ? 'kisa' : ''}">${esc(o.m)}</div>${uzun ? '<button class="dahaf" type="button">Devamını göster</button>' : ''}` : '';
+  const olcu = x ? `<div class="olcu"><span>💬 ${sayi(o.a[0])}<i>yanıt</i></span><span>🔁 ${sayi(o.a[1])}<i>repost</i></span><span>♥ ${sayi(o.a[2])}<i>beğeni</i></span><span>👁 ${sayi(o.a[3])}<i>görüntüleme</i></span><span>🔖 ${sayi(o.a[4])}<i>yer işareti</i></span></div>` : '';
+  const medya = x && o.md.length ? `<div class="medya">${o.md.slice(0, 4).map(u => `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(u)}" alt="">`).join('')}</div>` : (!x && o.g ? `<div class="medya"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(o.g)}" alt=""></div>` : '');
+  return `<article class="kart ${o.f ? '' : 'disi'}">${ust}${baslik}${govde}${medya}${olcu}</article>`;
+}
+function ciz() {
+  const l = suz(), sayac = document.getElementById('sayac'), el = document.getElementById('liste');
+  const nH = l.filter(o => o.t === 'haber').length, nX = l.filter(o => o.t === 'x').length;
+  sayac.textContent = `${l.length} kayıt · ${nH} haber · ${nX} tweet (toplam ${TUM.length})`;
+  if (!l.length) { el.innerHTML = '<div class="bos">Kayıt yok.</div>'; return; }
+  let h = '', son = '';
+  for (const o of l.slice(0, durum.adet)) { if (durum.sira === 'yeni' && o.gun !== son) { son = o.gun; h += `<div class="gun">${esc(gunAd(o.gun))}</div>`; } h += kart(o); }
+  if (l.length > durum.adet) h += `<button id="daha" type="button">Daha fazla göster (${l.length - durum.adet} kayıt daha)</button>`;
+  el.innerHTML = h;
+}
+function ac(V) {
+  document.getElementById('giris').remove();
+  TUM = V.items.slice().sort((a, b) => b.d.localeCompare(a.d));
+  const gunler = [...new Set(TUM.map(o => o.gun))].sort().reverse();
+  document.getElementById('gun').innerHTML = '<option value="">Tüm günler</option>' + gunler.map(g => `<option value="${g}">${g}</option>`).join('');
+  document.getElementById('uygulama').hidden = false;
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => { durum.tur = c.dataset.tur; durum.adet = 100; document.querySelectorAll('.chip').forEach(k => k.setAttribute('aria-pressed', k === c)); ciz(); });
+  document.getElementById('gun').onchange = (e) => { durum.gun = e.target.value; durum.adet = 100; ciz(); };
+  document.getElementById('fb').onchange = (e) => { durum.fb = e.target.checked; durum.adet = 100; ciz(); };
+  document.getElementById('sira').onchange = (e) => { durum.sira = e.target.value; durum.adet = 100; ciz(); };
+  document.getElementById('ara').oninput = (e) => { durum.ara = e.target.value; durum.adet = 100; ciz(); };
+  document.getElementById('liste').onclick = (e) => {
+    if (e.target.id === 'daha') { durum.adet += 100; ciz(); }
+    else if (e.target.classList.contains('dahaf')) { const m = e.target.previousElementSibling; m.classList.toggle('kisa'); e.target.textContent = m.classList.contains('kisa') ? 'Devamını göster' : 'Daralt'; }
+  };
+  ciz();
+}
+(async () => {
+  let kayitli = bellek.al();
+  if (!kayitli) { try { kayitli = sessionStorage.getItem('masaOturum'); } catch {} }
+  if (kayitli) { try { ac(await coz(b64(kayitli))); return; } catch { bellek.sil(); } }
+  document.getElementById('giris').hidden = false; document.getElementById('kullanici').focus();
+})();
+document.getElementById('gform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('gbtn'), hata = document.getElementById('hata');
+  btn.disabled = true; btn.textContent = 'Açılıyor…'; hata.textContent = '';
+  try {
+    const bits = await anahtarBit(document.getElementById('kullanici').value.trim(), document.getElementById('parola').value);
+    const V = await coz(bits);
+    if (document.getElementById('hatirla').checked) bellek.yaz(b64e(bits));
+    try { sessionStorage.setItem('masaOturum', b64e(bits)); } catch {}
+    ac(V);
+  } catch { hata.textContent = 'Kullanıcı adı ya da parola yanlış.'; btn.disabled = false; btn.textContent = 'Giriş'; }
+});
+</script>
+</body>
+</html>
